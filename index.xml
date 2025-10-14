@@ -1,1 +1,15 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blowfish</title><link>https://hanswxyz.github.io/</link><description>Recent content on Blowfish</description><generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>hanswang.06@gmail.com (Hans Wang)</managingEditor><webMaster>hanswang.06@gmail.com (Hans Wang)</webMaster><copyright>© 2025 Hans Wang</copyright><atom:link href="https://hanswxyz.github.io/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hans Wang</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content on Hans Wang</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <managingEditor>hanswang.06@gmail.com (Hans Wang)</managingEditor>
+    <webMaster>hanswang.06@gmail.com (Hans Wang)</webMaster>
+    <copyright>© 2025 Hans Wang</copyright>
+    <lastBuildDate>Tue, 14 Oct 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    
+  </channel>
+</rss>
