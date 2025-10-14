@@ -2,7 +2,7 @@ disabled = false
 languageCode = "en"
 languageName = "English"
 weight = 1
-title = "Blowfish"
+title = "Hans Wang"
 
 [params]
   displayName = "EN"
@@ -19,7 +19,7 @@ title = "Blowfish"
    email = "hanswang.06@gmail.com"
    image = "img/blowfish_logo.png"
 #   imageQuality = 96
-   headline = "I'm only human"
+   headline = "StatML @ CMU"
 #   bio = "A little bit about you"
    links = [
      { email = "mailto:hanswang.06@gmail.com" },
