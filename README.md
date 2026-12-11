@@ -5,6 +5,8 @@ Personal site. Plain HTML, CSS, and JavaScript. There's no build step.
 - `index.html`: page content
 - `style.css`: colors (light and dark) are the variables at the top
 - `main.js`: the generated nautical chart in the header, plus the email reveal
+- `extras.js`: notes, visitor countries, heart-rate light, and Substack posts (needs the backend)
+- `api/`: the Cloudflare Worker backend. See **SETUP.md** for setup steps.
 - `assets/`: images
 
 **Preview locally:** open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000.

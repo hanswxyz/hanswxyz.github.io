@@ -90,7 +90,7 @@
   }
   const distToRect = (x, y, r) => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.y0 - y, 0, y - r.y1));
   const inRect = (x, y, r) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
-  let titleRect, navRect;
+  let titleRect, navRect, peak = { x: 0, y: 0 };
 
   function build() {
     const r = chart.getBoundingClientRect();
@@ -125,6 +125,21 @@
       }
     }
 
+    // highest point away from the title and nav: the lighthouse goes here
+    let best = -Infinity, px = 0, py = 0;
+    const mg = frame + 60;
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const x = i * C, y = j * C;
+        if (x < mg || y < mg || x > W - mg || y > H - mg) continue;
+        if (inRect(x, y, titleRect) || distToRect(x, y, navRect) < 50) continue;
+        if (base[j * cols + i] > best) { best = base[j * cols + i]; px = x; py = y; }
+      }
+    }
+    peak = { x: px, y: py };
+    window.__chartPeak = peak;
+    window.dispatchEvent(new CustomEvent('chart:peak', { detail: peak }));
+
     // soundings: jittered grid, seeded
     const rand = rng(7919);
     soundings = [];
@@ -133,6 +148,7 @@
       for (let x = m; x < W - m; x += step) {
         const sx = x + (rand() - 0.5) * step * 0.7, sy = y + (rand() - 0.5) * step * 0.7;
         if (sx < m - 10 || sx > W - m + 10 || inRect(sx, sy, titleRect) || inRect(sx, sy, navRect)) continue;
+        if (Math.hypot(sx - peak.x - 30, sy - peak.y) < 60) continue; // room for the light's label
         soundings.push([sx, sy]);
       }
     }
@@ -340,11 +356,13 @@
     chart.addEventListener('pointerleave', () => { P.on = false; P.ta = 0; kick(); });
   }
 
+  let rz;
   function init() { readColors(); build(); draw(); }
   init();
   document.fonts?.ready.then(init);
+  window.addEventListener('chart:relayout', () => { clearTimeout(rz); rz = setTimeout(init, 50); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { readColors(); draw(); });
-  let rz, lastW = window.innerWidth;
+  let lastW = window.innerWidth;
   addEventListener('resize', () => {
     // ignore mobile URL-bar height changes; only rebuild when width changes
     if (window.innerWidth === lastW && W) return;

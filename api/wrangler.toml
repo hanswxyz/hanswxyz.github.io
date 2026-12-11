@@ -1,0 +1,29 @@
+# Cloudflare Worker for hanswxyz.github.io. Setup steps are in ../SETUP.md.
+name = "hanswxyz-api"
+main = "src/worker.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+# Sites allowed to call the API from a browser (comma-separated, no trailing slashes)
+ALLOWED_ORIGINS = "https://hanswxyz.github.io,http://localhost:8000"
+# Day boundaries for visitor counts and the daily heart-rate average
+TIMEZONE = "America/New_York"
+# A day's heart-rate average is shown only if it has at least this many readings
+HEART_MIN_READINGS = "3"
+# Substack publication to list on the site
+SUBSTACK_FEED = "https://hanswxyz.substack.com/feed"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hanswxyz-site"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 9 * * *"]   # daily cleanup of short-lived hashes
+
+# Secrets (set with `npx wrangler secret put NAME`, never committed):
+#   ADMIN_TOKEN       password for /admin
+#   HEART_TOKEN       token the iPhone Shortcut sends
+#   HASH_SALT         random string used to hash IPs for counting and rate limiting
+#   TURNSTILE_SECRET  optional, only if you turn on Cloudflare Turnstile

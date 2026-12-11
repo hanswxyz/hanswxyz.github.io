@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing with `npx wrangler dev`. Not used in production.
+ADMIN_TOKEN=change-me-admin
+HEART_TOKEN=change-me-heart
+HASH_SALT=change-me-salt
+# Uncomment to test the Writing section with any public Substack feed:
+# SUBSTACK_FEED=https://www.example.com/feed

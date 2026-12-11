@@ -187,7 +187,7 @@ section p { margin: 0 0 1rem; }
 
 /* contact */
 .email { min-height: 2.75rem; }
-.email__btn {
+.email__btn, .btn {
   font: 500 .9375rem/1 var(--sans);
   color: var(--ink);
   background: transparent;
@@ -195,8 +195,75 @@ section p { margin: 0 0 1rem; }
   padding: .8rem 1.1rem;
   cursor: pointer;
 }
-.email__btn:hover { background: var(--ink); color: var(--paper); }
+.email__btn:hover, .btn:hover { background: var(--ink); color: var(--paper); }
+.btn:disabled { opacity: .5; cursor: default; }
 .email a { font-size: 1.375rem; }
+
+/* lighthouse on the chart: flashes at yesterday's average heart rate */
+.light {
+  position: absolute; z-index: 1;
+  width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  pointer-events: none;
+  color: var(--magenta);
+}
+.light__mark { display: block; overflow: visible; }
+.light__mark circle { fill: var(--ink); stroke: var(--paper); stroke-width: 1.2; }
+.light__flare { fill: var(--magenta); transform-origin: 20px 20px; animation: flash var(--period, 1s) linear infinite; }
+.light.is-still .light__flare { animation: none; opacity: .9; }
+.light__label {
+  position: absolute; left: 38px; top: 2px; white-space: nowrap;
+  font: italic 400 .875rem/1 var(--serif); color: var(--magenta);
+  text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 5px var(--paper);
+}
+.light.is-left .light__label { left: auto; right: 38px; }
+@keyframes flash {
+  0%, 18% { opacity: 1; }
+  30%, 100% { opacity: .12; }
+}
+.chart__note + .chart__note { margin-top: .4rem; }
+
+/* writing */
+.posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.post { padding: 1.4rem 0 1.5rem; border-bottom: 1px solid var(--rule); max-width: var(--measure); }
+.post__date { display: block; margin-bottom: .3rem; font: 400 .875rem/1.4 var(--sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.post h3 a { color: var(--ink); text-decoration: none; }
+.post h3 a:hover { color: var(--link); text-decoration: underline; text-decoration-color: currentColor; }
+.post__excerpt { margin: .45rem 0 0; color: var(--ink-soft); }
+.posts__more { margin-top: 1.25rem; }
+
+/* notes from visitors */
+.vnotes { columns: 2 16rem; column-gap: 2.5rem; max-width: 62rem; }
+.vnote { break-inside: avoid; margin: 0 0 2rem; }
+.vnote img { width: 100%; border: 1px solid var(--rule); background: #fbfcfb; }
+.vnote blockquote { margin: .75rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vnote img + blockquote { margin-top: .6rem; }
+.vnote figcaption { margin-top: .35rem; font: 400 .8125rem/1.4 var(--sans); color: var(--ink-soft); }
+
+/* note form */
+.note-form { margin-top: 3.5rem; max-width: var(--measure); }
+.note-form h3 { margin-bottom: .5rem; }
+.note-form__help { color: var(--ink-soft); margin: 0 0 1.5rem; }
+.note-form__label { display: block; font: 500 .875rem/1.4 var(--sans); margin-bottom: .4rem; }
+.note-form textarea {
+  display: block; width: 100%; resize: vertical; min-height: 6.5rem;
+  font: inherit; font-size: 1.0625rem; line-height: 1.5; color: var(--ink);
+  background: transparent; border: 1px solid var(--ink-soft); padding: .7rem .8rem;
+}
+.note-form textarea:focus-visible { outline-offset: 1px; }
+.note-form__count { margin: .35rem 0 1.5rem !important; font: 400 .8125rem/1.4 var(--sans); color: var(--ink-soft); }
+.pad { margin-bottom: 1.25rem; }
+.pad__head { display: flex; justify-content: space-between; align-items: baseline; }
+.pad__clear { font: 400 .875rem/1 var(--sans); color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+.pad canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 720 / 420;
+  background: #fbfcfb; border: 1px solid var(--ink-soft);
+  touch-action: none; cursor: crosshair;
+}
+.check { display: flex; gap: .6rem; align-items: center; margin: 0 0 1.5rem; font: 400 .9375rem/1.4 var(--sans); }
+.check input { width: 1.05rem; height: 1.05rem; accent-color: var(--ink); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+[data-turnstile]:not(:empty) { margin-bottom: 1.25rem; }
+.note-form__status { min-height: 1.5em; margin: .9rem 0 0 !important; font: 400 .9375rem/1.4 var(--sans); }
 
 /* footer */
 .foot {
@@ -222,4 +289,5 @@ section p { margin: 0 0 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .light__flare { animation: none; opacity: .9; }
 }

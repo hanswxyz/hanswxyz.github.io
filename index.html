@@ -16,6 +16,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- Backend for notes, visitor countries, heart rate, and Substack posts.
+       Leave empty to turn those features off. See SETUP.md. -->
+  <meta name="api-base" content="">
+  <!-- Optional Cloudflare Turnstile site key for the note form. -->
+  <meta name="turnstile-sitekey" content="">
+  <!-- Private analytics: after signing up at goatcounter.com, replace YOUR-CODE and uncomment.
+  <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  -->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +33,7 @@
 
     <nav class="chart__nav" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#writing" data-writing-link hidden>Writing</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -33,6 +42,16 @@
       <h1>Hans Wang</h1>
       <p class="chart__sub">Statistics and machine learning<br>Carnegie Mellon University</p>
       <p class="chart__note">Soundings in meters</p>
+      <p class="chart__note" data-heart-note hidden></p>
+      <p class="chart__note" data-visitors hidden></p>
+    </div>
+
+    <div class="light" data-light hidden aria-hidden="true">
+      <svg class="light__mark" viewBox="0 0 40 40" width="40" height="40">
+        <path class="light__flare" d="M20 20 C 24 12, 31 6, 36 5 C 35 10, 29 17, 20 20 Z"/>
+        <circle cx="20" cy="20" r="2.6"/>
+      </svg>
+      <span class="light__label" data-light-label></span>
     </div>
   </header>
 
@@ -67,6 +86,12 @@
       </article>
     </section>
 
+    <section id="writing" aria-labelledby="writing-h" hidden>
+      <h2 id="writing-h">Writing</h2>
+      <ol class="posts" data-posts></ol>
+      <p class="posts__more"><a data-substack href="https://substack.com/@hanswxyz" rel="noopener">More on Substack</a></p>
+    </section>
+
     <section id="about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
       <div class="about">
@@ -79,6 +104,11 @@
       </div>
     </section>
 
+    <section id="notes" aria-labelledby="notes-h" hidden>
+      <h2 id="notes-h">Notes from visitors</h2>
+      <div class="vnotes" data-notes></div>
+    </section>
+
     <section id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h">Contact</h2>
       <p>Email is the best way to reach me. I'm also on <a href="https://github.com/hanswxyz" rel="noopener me">GitHub</a> and <a href="https://linkedin.com/in/hans-w" rel="noopener me">LinkedIn</a>.</p>
@@ -87,6 +117,30 @@
         <button type="button" class="email__btn" data-email>Show email address</button>
         <noscript>Turn on JavaScript to see my email address, or message me on LinkedIn.</noscript>
       </p>
+
+      <form class="note-form" data-note-form hidden novalidate>
+        <h3>Leave an anonymous note</h3>
+        <p class="note-form__help">Write something, draw something, or both. I can't see who sent it. Notes stay private unless you tick the box and I approve them.</p>
+
+        <label class="note-form__label" for="note-body">Message</label>
+        <textarea id="note-body" name="body" maxlength="500" rows="4"></textarea>
+        <p class="note-form__count"><span data-count>0</span> of 500 characters</p>
+
+        <div class="pad">
+          <div class="pad__head">
+            <span class="note-form__label" id="pad-label">Drawing</span>
+            <button type="button" class="pad__clear" data-clear>Clear drawing</button>
+          </div>
+          <canvas width="720" height="420" data-pad role="img" aria-labelledby="pad-label"></canvas>
+        </div>
+
+        <label class="check"><input type="checkbox" name="mayPublish"> You can post this on the site</label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div data-turnstile></div>
+
+        <button type="submit" class="btn">Send note</button>
+        <p class="note-form__status" role="status" data-status></p>
+      </form>
     </section>
   </main>
 
@@ -95,5 +149,6 @@
   </footer>
 
   <script src="main.js" defer></script>
+  <script src="extras.js" defer></script>
 </body>
 </html>
