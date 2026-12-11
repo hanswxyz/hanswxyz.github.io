@@ -250,6 +250,13 @@ section p { margin: 0 0 1rem; }
 .post__excerpt { margin: .45rem 0 0; color: var(--ink-soft); }
 .posts__more { margin-top: 1.25rem; }
 
+/* games */
+.games { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.games__item { padding: 1.4rem 0 1.5rem; border-bottom: 1px solid var(--rule); }
+.games__item h3 a { color: var(--ink); text-decoration: none; }
+.games__item h3 a:hover { color: var(--link); text-decoration: underline; text-decoration-color: currentColor; }
+.games__item p { margin: .45rem 0 0; color: var(--ink-soft); }
+
 /* notes from visitors */
 .vnotes { columns: 2 16rem; column-gap: 2.5rem; max-width: 62rem; }
 .vnote { break-inside: avoid; margin: 0 0 2rem; }

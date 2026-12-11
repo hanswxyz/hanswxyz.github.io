@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pour</title>
+  <meta name="description" content="Hold to pour. Let go when the drink reaches the line. Five glasses, scored in millimeters.">
+  <meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1d2a" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Pour">
+  <meta property="og:description" content="Hold to pour. Let go when the drink reaches the line.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../play.css">
+  <style>
+    .pour__hint { margin: 0; font: 400 .8125rem/1.4 var(--sans); color: var(--ink-soft); text-align: right; }
+    .pour__total { font-variant-numeric: tabular-nums; }
+    .pour__list { list-style: none; margin: 1rem 0 0; padding: 0; font: 400 .875rem/1.5 var(--sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .pour__list li { display: flex; justify-content: space-between; gap: 2rem; max-width: 17rem; padding: .3rem 0; border-top: 1px solid var(--rule); }
+    .pour__list li:last-child { border-bottom: 1px solid var(--rule); }
+    .pour__list b { font-weight: 500; color: var(--ink); }
+    .hold.is-down { background: var(--ink); color: var(--paper); }
+    @media (max-width: 760px) {
+      .plate__title { bottom: calc(var(--frame) + 108px); }
+      .plate__act { left: calc(var(--frame) + 20px); right: calc(var(--frame) + 20px); bottom: calc(var(--frame) + 28px); align-items: stretch; }
+      .plate__act .gbtn:not(.gbtn--quiet) { padding-block: 1.05rem; }
+      .pour__hint { text-align: left; }
+      .pour__list { display: none; }
+    }
+  </style>
+</head>
+<body class="game">
+  <main class="plate" data-plate>
+    <canvas class="plate__canvas" data-stage aria-hidden="true"></canvas>
+
+    <div class="plate__nav">
+      <a href="../../">Hans Wang</a>
+      <a href="../../#play">Games</a>
+      <button type="button" class="music" data-sound aria-pressed="true">
+        <svg class="music__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M2.5 6h2.6L8.5 3v10L5.1 10H2.5z"/>
+          <path class="music__wave" d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4"/>
+        </svg>
+        <span data-sound-label>Mute sound</span>
+      </button>
+    </div>
+
+    <div class="plate__title">
+      <h1>Pour</h1>
+      <p class="plate__sub" data-sub>Hold to pour. Let go when it reaches the magenta line.</p>
+      <p class="plate__note" data-caption>Glass 1 of 5. Water into a tumbler.</p>
+      <ol class="pour__list" data-list hidden></ol>
+    </div>
+
+    <div class="plate__act">
+      <button type="button" class="gbtn hold" data-hold>Hold to pour</button>
+      <button type="button" class="gbtn" data-next hidden>Next glass</button>
+      <button type="button" class="gbtn" data-again hidden>Pour again</button>
+      <button type="button" class="gbtn gbtn--quiet" data-copy hidden>Copy result</button>
+      <p class="pour__hint" data-hint>Or hold <span class="kbd">Space</span>. Top up with short taps; nothing comes back out.</p>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-status></p>
+  </main>
+
+  <script src="pour.js" defer></script>
+</body>
+</html>

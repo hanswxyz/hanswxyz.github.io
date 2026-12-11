@@ -1,0 +1,127 @@
+/* Shared layout for the games. Loaded after ../../style.css, so the palette and type are the site's.
+   Each game is a plate: the same framed sheet as the chart on the home page. */
+:root {
+  /* liquids for Pour */
+  --water: #9cc5dc;
+  --milk: #fbfbf6;
+  --tea: #b06f2c;
+  --juice: #f1a630;
+  --cola: #3a2318;
+  --foam: #f2ead9;
+  --hatch: #13324a;
+  /* the sheet for Print the song */
+  --sheet: #fdfdfb;
+  --deboss: #e4e9e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --water: #2f6b8c;
+    --milk: #d9dcd6;
+    --tea: #9a5f26;
+    --juice: #d08a1c;
+    --cola: #1c110b;
+    --foam: #cfc6b4;
+    --hatch: #93a9b6;
+    --sheet: #102433;
+    --deboss: #0c1c28;
+  }
+}
+
+.game { overscroll-behavior: none; }
+
+main.plate { max-width: none; margin: 0; padding: 0; }
+.plate > * { max-width: none; }
+.plate {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.plate__canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+.plate__nav, .plate__title, .plate__act {
+  position: absolute;
+  text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 6px var(--paper);
+}
+.plate__nav {
+  top: calc(var(--frame) + 34px);
+  left: calc(var(--frame) + clamp(20px, 6vw, 88px));
+  right: calc(var(--frame) + 30px);
+  display: flex; align-items: center; gap: 1.5rem;
+  font: 500 .9375rem/1 var(--sans);
+}
+.plate__nav a { color: var(--ink); text-decoration: none; }
+.plate__nav a:hover { text-decoration: underline; text-decoration-color: var(--magenta); }
+.plate__nav .music { margin-left: auto; }
+
+.plate__title {
+  left: calc(var(--frame) + clamp(20px, 6vw, 88px));
+  bottom: calc(var(--frame) + clamp(36px, 9vh, 96px));
+  max-width: min(30rem, calc(100% - 2 * var(--frame) - 40px));
+}
+.plate__title h1 {
+  margin: 0 0 .7rem;
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  font-variation-settings: "opsz" 72;
+}
+.plate__sub {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.plate__note {
+  margin: 1rem 0 0;
+  font: 400 .8125rem/1.45 var(--sans);
+  color: var(--ink-soft);
+}
+.plate__note + .plate__note { margin-top: .35rem; }
+
+.plate__act {
+  right: calc(var(--frame) + 30px);
+  bottom: calc(var(--frame) + clamp(36px, 9vh, 96px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: .6rem;
+}
+
+/* buttons share the site's outlined style */
+.gbtn {
+  font: 500 .9375rem/1 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: .85rem 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.gbtn:hover { background: var(--ink); color: var(--paper); }
+.gbtn[hidden] { display: none; }
+.gbtn--quiet { border-color: transparent; background: transparent; color: var(--link); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; padding-inline: .4rem; }
+.gbtn--quiet:hover { background: transparent; color: var(--ink); }
+
+.kbd {
+  display: inline-block; min-width: 1.6em; padding: .1em .4em;
+  font: 500 .75rem/1.3 var(--sans); text-align: center;
+  border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 3px;
+  color: var(--ink-soft); background: var(--paper);
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 760px) {
+  :root { --frame: 10px; }
+  .plate { min-height: 520px; }
+  .plate__nav { top: calc(var(--frame) + 24px); left: calc(var(--frame) + 20px); right: calc(var(--frame) + 14px); gap: 1.1rem; font-size: .875rem; }
+  .plate__title { bottom: auto; top: auto; }
+  .plate__title h1 { font-size: 2.75rem; margin-bottom: .4rem; }
+  .plate__sub { font-size: 1.0625rem; }
+}
