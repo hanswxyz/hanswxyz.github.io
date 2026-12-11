@@ -1,0 +1,92 @@
+/* Cyanotype: Prussian blue on cotton paper. */
+:root {
+  --paper: #eceeea;
+  --ink: #13336a;
+  --ink-soft: #4d6286;
+  --rule: #cdd5e0;
+  --text: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+  --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.75 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 10; padding: 8px 12px; background: var(--ink); color: var(--paper); }
+.skip:focus { left: 8px; }
+
+/* ---------- the sheet ---------- */
+.sheet { position: relative; padding: 0 var(--gutter); }
+.nav { display: flex; gap: 1.75rem; height: 84px; align-items: center; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+.sheet__print { position: relative; height: calc(100svh - 84px - 72px); min-height: 460px; }
+.sheet__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+
+/* Without WebGL the title is plain text on a flat blue sheet. */
+.sheet__title {
+  position: absolute; left: 7%; bottom: 11%; right: 7%;
+  color: var(--paper);
+}
+.sheet__print { background: var(--ink); }
+.sheet__title h1 { margin: 0; font: 400 clamp(3.5rem, 11vw, 10rem)/.92 var(--display); letter-spacing: -.01em; }
+.sheet__title p { margin: .9rem 0 0; font-style: italic; font-size: clamp(1rem, 1.6vw, 1.25rem); }
+/* With WebGL the title is part of the print (masked out of the exposure), so the DOM copy is for screen readers. */
+.is-live .sheet__print { background: none; }
+.is-live .sheet__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sheet__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 72px; }
+.sheet__status { margin: 0; font-style: italic; color: var(--ink-soft); font-size: 1rem; }
+.sheet__btn {
+  font: inherit; font-size: 1rem; color: var(--ink); background: none; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: 2px; padding: .45rem 1.1rem;
+}
+.sheet__btn:hover { background: var(--ink); color: var(--paper); }
+.sheet__btn[hidden] { display: none; }
+
+/* ---------- content ---------- */
+main { padding: clamp(80px, 14vh, 160px) var(--gutter) 40px; }
+.intro { margin: 0 0 clamp(88px, 15vh, 180px); max-width: 26ch; font: 400 clamp(1.75rem, 3.4vw, 2.75rem)/1.25 var(--display); }
+
+section { margin: 0 0 clamp(80px, 13vh, 150px); display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 3.2fr); gap: 0 var(--gutter); }
+section > * { grid-column: 2; }
+section > h2 { grid-column: 1; grid-row: 1 / span 4; }
+h2 { margin: 0; font: italic 400 1.0625rem/1.75 var(--text); color: var(--ink-soft); }
+h3 { margin: 0; font: 400 1.75rem/1.2 var(--display); }
+p { margin: 0 0 1rem; max-width: 36rem; }
+
+.project { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-bottom: clamp(56px, 9vh, 96px); align-items: start; }
+.project:last-child { margin-bottom: 0; }
+.project__meta { margin: .3rem 0 1rem; font-style: italic; color: var(--ink-soft); }
+.project__img { display: block; padding: 6% 7%; background: var(--paper); box-shadow: 0 0 0 1px var(--rule); }
+.project__img img { filter: url(#cyan); }
+
+.email__btn {
+  font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.email__btn:hover { text-decoration-color: currentColor; }
+
+.foot { padding: 0 var(--gutter) 48px; color: var(--ink-soft); font-size: .9375rem; }
+.foot p { margin: 0; }
+
+@media (max-width: 760px) {
+  .nav { height: 64px; gap: 1.25rem; }
+  .sheet__print { height: calc(100svh - 64px - 88px); min-height: 420px; }
+  .sheet__bar { height: 88px; flex-wrap: wrap; align-content: center; gap: .5rem 1rem; }
+  section { display: block; }
+  h2 { margin-bottom: 1.25rem; }
+  .project { grid-template-columns: 1fr; }
+}
