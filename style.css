@@ -1,0 +1,225 @@
+/* Colors follow nautical chart conventions:
+   deep water is the paper, shallows are blue, land is buff, magenta marks the cursor sounding. */
+:root {
+  --paper: #f6f8f7;      /* deep water */
+  --shoal-1: #e2edf1;    /* 20–50 m */
+  --shoal-2: #c9dfe9;    /* 5–20 m */
+  --shoal-3: #aecfe0;    /* 0–5 m */
+  --land: #ead7a6;       /* chart buff */
+  --coast: #6b5a33;
+  --contour: #7d9fb4;
+  --ink: #13324a;
+  --ink-soft: #4a6476;
+  --link: #1b5d8a;
+  --magenta: #a8267c;
+  --rule: #d3dee3;
+
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --measure: 36rem;
+  --frame: 18px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* night chart palette: dim, low-glare */
+  :root {
+    --paper: #0a1d2a;
+    --shoal-1: #0e2738;
+    --shoal-2: #123147;
+    --shoal-3: #173c55;
+    --land: #3b3527;
+    --coast: #a8925c;
+    --contour: #36607a;
+    --ink: #d9e4ea;
+    --ink-soft: #93a9b6;
+    --link: #8cc3e6;
+    --magenta: #e389c6;
+    --rule: #1d3a4d;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.1875rem/1.62 var(--serif);   /* 19px */
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 10; padding: 8px 12px; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: .875rem; }
+.skip:focus { left: 8px; }
+
+/* ---------- the chart ---------- */
+.chart {
+  position: relative;
+  height: min(88svh, 860px);
+  min-height: 520px;
+  overflow: hidden;
+}
+.chart__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (pointer: fine) { .chart__canvas { cursor: crosshair; } }
+
+/* text on the chart gets a paper-colored halo, as on printed charts */
+.chart__nav, .chart__title {
+  position: absolute;
+  text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 6px var(--paper);
+}
+.chart__nav {
+  top: calc(var(--frame) + 34px);
+  right: calc(var(--frame) + 30px);
+  display: flex; gap: 1.5rem;
+  font: 500 .9375rem/1 var(--sans);
+}
+.chart__nav a { color: var(--ink); text-decoration: none; }
+.chart__nav a:hover { text-decoration: underline; text-decoration-color: var(--magenta); }
+
+.chart__title {
+  left: calc(var(--frame) + clamp(20px, 6vw, 88px));
+  bottom: calc(var(--frame) + clamp(36px, 9vh, 96px));
+  max-width: calc(100% - 2 * var(--frame) - 40px);
+}
+.chart__title h1 {
+  margin: 0 0 .9rem;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10vw, 8.5rem);
+  line-height: .92;
+  letter-spacing: -.02em;
+  font-variation-settings: "opsz" 72;
+}
+.chart__sub {
+  margin: 0;
+  font-style: italic;   /* charts set water features in italic */
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.chart__note {
+  margin: 1.1rem 0 0;
+  font: 400 .75rem/1 var(--sans);
+  letter-spacing: .02em;
+  color: var(--ink-soft);
+}
+
+/* ---------- page ---------- */
+main {
+  max-width: calc(var(--measure) + 2 * clamp(20px, 6vw, 88px));
+  padding: 0 clamp(20px, 6vw, 88px);
+  margin: 0 auto 0 calc(var(--frame));
+}
+@media (min-width: 1100px) {
+  /* left edge of text lines up with the chart title */
+  main { margin-left: var(--frame); max-width: none; }
+  main > * { max-width: var(--measure); }
+  main > #work { max-width: 62rem; }
+}
+
+.intro {
+  margin: clamp(3.5rem, 9vw, 6.5rem) 0 0;
+  font-size: clamp(1.3125rem, 2.1vw, 1.5rem);
+  line-height: 1.5;
+}
+
+section { margin-top: clamp(4rem, 10vw, 7rem); }
+h2 {
+  margin: 0 0 1.75rem;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -.005em;
+}
+section p { margin: 0 0 1rem; }
+
+/* projects */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  padding: 2rem 0 2.25rem;
+  border-top: 1px solid var(--rule);
+}
+.project:last-child { border-bottom: 1px solid var(--rule); }
+.project__meta {
+  margin: .35rem 0 1rem !important;
+  font: 400 .875rem/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.project__img {
+  display: block;
+  margin-top: .4rem;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  background: var(--shoal-2);
+}
+/* the screenshots come in their own brand colors; print them in chart blue until hovered */
+.project__img img {
+  width: 100%;
+  filter: grayscale(1) contrast(.8) brightness(1.3);
+  mix-blend-mode: multiply;
+  transition: filter .35s ease;
+}
+.project:hover .project__img img { filter: none; mix-blend-mode: normal; }
+@media (prefers-color-scheme: dark) {
+  .project__img img { mix-blend-mode: luminosity; opacity: .55; }
+}
+
+/* about */
+.about { display: flex; gap: 2rem; align-items: flex-start; }
+.about__photo { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; flex: none; }
+
+/* contact */
+.email { min-height: 2.75rem; }
+.email__btn {
+  font: 500 .9375rem/1 var(--sans);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  padding: .8rem 1.1rem;
+  cursor: pointer;
+}
+.email__btn:hover { background: var(--ink); color: var(--paper); }
+.email a { font-size: 1.375rem; }
+
+/* footer */
+.foot {
+  margin: clamp(5rem, 12vw, 9rem) 0 0;
+  padding: 1.5rem clamp(20px, 6vw, 88px) 2.5rem calc(var(--frame) + clamp(20px, 6vw, 88px));
+  font: 400 .8125rem/1.5 var(--sans);
+  color: var(--ink-soft);
+}
+.foot p { margin: 0; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  :root { --frame: 10px; }
+  body { font-size: 1.125rem; }
+  main { margin-left: 0; }
+  .chart { height: 78svh; min-height: 480px; }
+  .chart__nav { gap: 1.1rem; font-size: .875rem; top: calc(var(--frame) + 28px); right: calc(var(--frame) + 20px); }
+  .project { grid-template-columns: 1fr; gap: 1.25rem; }
+  .project__img { order: -1; margin-top: 0; }
+  .about { flex-direction: column; gap: 1.25rem; }
+  .foot { padding-left: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

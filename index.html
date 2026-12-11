@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hans Wang</title>
+  <meta name="description" content="Hans Wang studies statistics and machine learning at Carnegie Mellon University.">
+  <meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1d2a" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Hans Wang">
+  <meta property="og:description" content="Statistics and machine learning, Carnegie Mellon University.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hanswxyz.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="chart">
+    <canvas class="chart__canvas" aria-hidden="true"></canvas>
+
+    <nav class="chart__nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="chart__title">
+      <h1>Hans Wang</h1>
+      <p class="chart__sub">Statistics and machine learning<br>Carnegie Mellon University</p>
+      <p class="chart__note">Soundings in meters</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="intro">I study statistics and machine learning at Carnegie Mellon. So far most of my work has been about making data easier to read and to trust: a dashboard that thousands of people use, and a cleaned-up archive of digitized book reviews.</p>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+
+      <article class="project">
+        <div class="project__text">
+          <h3>First Destination Outcomes dashboard</h3>
+          <p class="project__meta">Career &amp; Professional Development Center, CMU, 2025</p>
+          <p>As a Career Peer Mentor, I helped build and maintain the Tableau dashboard that shows where CMU graduates go after they finish: industries, employers, salaries, and locations. Prospective families, staff, and students have viewed it more than 130,000 times.</p>
+          <p><a href="https://www.cmu.edu/career/outcomes/post-grad-dashboard.html" rel="noopener">Open the dashboard</a></p>
+        </div>
+        <a class="project__img" href="https://www.cmu.edu/career/outcomes/post-grad-dashboard.html" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/fds-dashboard.jpg" alt="" width="1400" height="787" loading="lazy" decoding="async">
+        </a>
+      </article>
+
+      <article class="project">
+        <div class="project__text">
+          <h3>OCR quality control for a children's literature archive</h3>
+          <p class="project__meta">SURA research project, 2025</p>
+          <p>For UIUC's digital archive of the <cite>Bulletin of the Center for Children's Books</cite>, I wrote pandas scripts to reshape the OCR output, measured text accuracy with spell-checking libraries, and documented the process so others can reproduce the dataset.</p>
+          <p><a href="https://docs.google.com/presentation/d/1x-Amzqaj9dyBCCFMla3nopBRdBWoSFGzzwxh0k_Nc9Q/edit?usp=sharing" rel="noopener">View the slides</a></p>
+        </div>
+        <a class="project__img" href="https://docs.google.com/presentation/d/1x-Amzqaj9dyBCCFMla3nopBRdBWoSFGzzwxh0k_Nc9Q/edit?usp=sharing" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/sura-ocr.jpg" alt="" width="1400" height="814" loading="lazy" decoding="async">
+        </a>
+      </article>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="about">
+        <!-- To add a photo: save it as assets/me.jpg and uncomment the next line. -->
+        <!-- <img class="about__photo" src="assets/me.jpg" alt="Hans Wang" width="160" height="160"> -->
+        <div>
+          <p>I like the part of statistics that happens after the model runs: deciding what to show, how to show it, and writing it down clearly enough that someone else can pick it up.</p>
+          <p>The chart at the top of this page is generated from a noise field, with depth contours drawn by marching squares. The small numbers are soundings sampled from the same field.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>Email is the best way to reach me. I'm also on <a href="https://github.com/hanswxyz" rel="noopener me">GitHub</a> and <a href="https://linkedin.com/in/hans-w" rel="noopener me">LinkedIn</a>.</p>
+      <p class="email">
+        <!-- Assembled in JavaScript so the address never appears in the HTML that scrapers read. -->
+        <button type="button" class="email__btn" data-email>Show email address</button>
+        <noscript>Turn on JavaScript to see my email address, or message me on LinkedIn.</noscript>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Hans Wang, <span data-year>2026</span>. Chart generated, not surveyed. Not for navigation.</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
