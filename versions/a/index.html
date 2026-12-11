@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hans Wang</title>
+  <meta name="description" content="Hans Wang studies statistics and machine learning at Carnegie Mellon University.">
+  <meta name="theme-color" content="#2a1e16">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero__text">
+      <h1>Hans Wang</h1>
+      <p class="hero__sub">Statistics and machine learning<br>Carnegie Mellon University</p>
+
+    </div>
+
+    <div class="hero__stats">
+        <table class="readout" aria-live="off">
+          <caption class="visually-hidden">Running statistics for the board</caption>
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col">So far</th><th scope="col">Expected</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Beads</th><td data-n>0</td><td></td></tr>
+            <tr><th scope="row">Mean bin</th><td data-mean>–</td><td data-emean>6.00</td></tr>
+            <tr><th scope="row">Std. dev.</th><td data-sd>–</td><td data-esd>1.73</td></tr>
+          </tbody>
+        </table>
+    </div>
+
+    <figure class="board">
+      <div class="board__tilt" data-tilt-frame>
+        <canvas class="board__canvas" data-board role="img" aria-label="A Galton board. Beads fall through twelve rows of pegs into thirteen bins and pile up into a bell curve. A thin line marks the expected height of each bin."></canvas>
+      </div>
+      <figcaption class="controls">
+        <label class="controls__tilt">
+          <span>Tilt</span>
+          <input type="range" min="-1" max="1" step="0.01" value="0" data-tilt aria-describedby="tilt-help">
+        </label>
+        <span class="visually-hidden" id="tilt-help">Tilting changes the chance that a bead bounces right at each peg.</span>
+        <button type="button" data-drop>Drop 100 beads</button>
+        <button type="button" data-motion hidden>Use phone tilt</button>
+      </figcaption>
+    </figure>
+  </header>
+
+  <main id="main">
+    <p class="intro">I study statistics and machine learning at Carnegie Mellon. So far most of my work has been about making data easier to read and to trust: a dashboard that thousands of people use, and a cleaned-up archive of digitized book reviews.</p>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+
+      <article class="project">
+        <a class="project__img" href="https://www.cmu.edu/career/outcomes/post-grad-dashboard.html" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../../assets/fds-dashboard.jpg" alt="" width="1400" height="787" loading="lazy" decoding="async">
+        </a>
+        <div class="project__text">
+          <h3>First Destination Outcomes dashboard</h3>
+          <p class="project__meta">Career &amp; Professional Development Center, CMU, 2025</p>
+          <p>As a Career Peer Mentor, I helped build and maintain the Tableau dashboard that shows where CMU graduates go after they finish: industries, employers, salaries, and locations. Prospective families, staff, and students have viewed it more than 130,000 times.</p>
+          <p><a href="https://www.cmu.edu/career/outcomes/post-grad-dashboard.html" rel="noopener">Open the dashboard</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <a class="project__img" href="https://docs.google.com/presentation/d/1x-Amzqaj9dyBCCFMla3nopBRdBWoSFGzzwxh0k_Nc9Q/edit?usp=sharing" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../../assets/sura-ocr.jpg" alt="" width="1400" height="814" loading="lazy" decoding="async">
+        </a>
+        <div class="project__text">
+          <h3>OCR quality control for a children's literature archive</h3>
+          <p class="project__meta">SURA research project, 2025</p>
+          <p>For UIUC's digital archive of the <cite>Bulletin of the Center for Children's Books</cite>, I wrote pandas scripts to reshape the OCR output, measured text accuracy with spell-checking libraries, and documented the process so others can reproduce the dataset.</p>
+          <p><a href="https://docs.google.com/presentation/d/1x-Amzqaj9dyBCCFMla3nopBRdBWoSFGzzwxh0k_Nc9Q/edit?usp=sharing" rel="noopener">View the slides</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>I like the part of statistics that happens after the model runs: deciding what to show, how to show it, and writing it down clearly enough that someone else can pick it up.</p>
+      <p>The board at the top is a quincunx, Francis Galton's demonstration from 1873. Each bead bounces left or right at twelve pegs, so the bin it lands in follows a binomial distribution. Tilt the board and the chance of bouncing right changes; the thin line shows where the piles should end up, and the table keeps score.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>Email is the best way to reach me. I'm also on <a href="https://github.com/hanswxyz" rel="noopener me">GitHub</a> and <a href="https://linkedin.com/in/hans-w" rel="noopener me">LinkedIn</a>.</p>
+      <p class="email">
+        <!-- Assembled in JavaScript so the address never appears in the HTML that scrapers read. -->
+        <button type="button" class="email__btn" data-email>Show email address</button>
+        <noscript>Turn on JavaScript to see my email address, or message me on LinkedIn.</noscript>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Hans Wang, <span data-year>2026</span></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

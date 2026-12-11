@@ -1,0 +1,134 @@
+/* Quincunx: an instrument-cabinet palette. Walnut, brass, steel. */
+:root {
+  --wood: #2a1e16;
+  --wood-2: #33251b;
+  --wood-line: #4a3727;
+  --bone: #ece2cf;
+  --bone-soft: #b9a98f;
+  --brass: #cfa75a;
+  --brass-soft: #8f7038;
+  --serif: "Spectral", "Iowan Old Style", Georgia, serif;
+  --display: "Prata", "Didot", "Bodoni 72", serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--wood);
+  color: var(--bone);
+  font: 400 1.1875rem/1.6 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--brass) 45%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 10; padding: 8px 12px; background: var(--bone); color: var(--wood); }
+.skip:focus { left: 8px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-areas: "text board" "stats board";
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: 0 var(--gutter);
+  padding: 40px var(--gutter) clamp(40px, 7vh, 80px);
+}
+.nav { position: absolute; top: 34px; left: var(--gutter); display: flex; gap: 1.75rem; font-size: 1.0625rem; }
+.nav a { color: var(--bone); text-decoration: none; }
+.nav a:hover { color: var(--brass); }
+
+.hero__text { grid-area: text; }
+.hero__stats { grid-area: stats; }
+h1 {
+  margin: 0;
+  font: 400 clamp(3.25rem, 6.6vw, 7rem)/.9 var(--display);
+  white-space: nowrap;
+  font-optical-sizing: auto;
+  letter-spacing: -.01em;
+}
+.hero__sub { margin: 1.25rem 0 0; font-style: italic; color: var(--bone-soft); font-size: 1.25rem; line-height: 1.45; }
+
+.readout {
+  margin-top: clamp(32px, 7vh, 72px);
+  min-width: 300px;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.readout th, .readout td { padding: .3rem 0; text-align: left; font-weight: 400; }
+.readout thead th { color: var(--bone-soft); font-size: .875rem; padding-bottom: .5rem; }
+.readout tbody th { color: var(--bone-soft); padding-right: 2rem; }
+.readout td { min-width: 5.5rem; text-align: right; }
+.readout td + td { color: var(--brass); padding-left: 1.5rem; }
+.readout tbody tr { border-top: 1px solid var(--wood-line); }
+
+.board { grid-area: board; align-self: center; margin: 0; display: flex; flex-direction: column; align-items: center; }
+.board__tilt { width: 100%; transition: transform .35s cubic-bezier(.2, .7, .3, 1); transform-origin: 50% 70%; touch-action: pan-y; cursor: grab; }
+.board__tilt.is-dragging { cursor: grabbing; transition: none; }
+.board__canvas { display: block; width: 100%; height: min(84svh, 920px); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1.5rem; margin-top: 18px; font-size: 1rem; }
+.controls__tilt { display: flex; align-items: center; gap: .75rem; color: var(--bone-soft); }
+.controls button {
+  font: inherit; color: var(--bone); background: none; cursor: pointer;
+  border: 1px solid var(--wood-line); border-radius: 999px; padding: .4rem 1rem;
+}
+.controls button:hover { border-color: var(--brass-soft); color: var(--brass); }
+.controls button[hidden] { display: none; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 160px; height: 24px; background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--bone-soft); }
+input[type="range"]::-moz-range-track { height: 1px; background: var(--bone-soft); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3dca4, var(--brass) 45%, #6f5323); border: 0; }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--brass); border: 0; }
+
+/* ---------- content ---------- */
+main { padding: clamp(64px, 12vh, 140px) var(--gutter) 40px; max-width: 1180px; }
+.intro { margin: 0 0 clamp(72px, 14vh, 160px); max-width: 30ch; font: 400 clamp(1.6rem, 2.9vw, 2.35rem)/1.32 var(--serif); }
+
+section { margin-bottom: clamp(72px, 12vh, 140px); }
+section > p, .project__text { max-width: 36rem; }
+h2 { margin: 0 0 2rem; font: 400 1.0625rem/1 var(--serif); font-style: italic; color: var(--brass); }
+h3 { margin: 0; font: 500 1.375rem/1.3 var(--serif); }
+p { margin: 0 0 1rem; }
+
+.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-bottom: clamp(56px, 9vh, 96px); }
+.project__meta { margin: .25rem 0 1rem; color: var(--bone-soft); font-size: 1rem; font-style: italic; }
+.project__img img {
+  border-radius: 3px;
+  filter: grayscale(1) sepia(.45) brightness(.82) contrast(1.05);
+  transition: filter .5s ease;
+}
+.project__img:hover img { filter: none; }
+
+.email__btn {
+  font: inherit; color: var(--brass); background: none; padding: 0; border: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--brass) 45%, transparent);
+}
+.email__btn:hover { text-decoration-color: currentColor; }
+
+.foot { padding: 0 var(--gutter) 48px; color: var(--bone-soft); font-size: .9375rem; }
+.foot p { margin: 0; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; grid-template-areas: "text" "board" "stats"; grid-template-rows: auto; align-items: start; padding-top: 84px; }
+  .nav { top: 26px; gap: 1.25rem; }
+  .readout { margin-top: 28px; font-size: .9375rem; min-width: 0; width: 100%; }
+  .board { margin-top: 20px; }
+  .board__canvas { height: min(68svh, 620px); }
+  .project { grid-template-columns: 1fr; }
+  body { font-size: 1.125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board__tilt, .project__img img { transition: none; }
+}
