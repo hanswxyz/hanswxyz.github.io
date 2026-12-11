@@ -31,12 +31,22 @@
   <header class="chart">
     <canvas class="chart__canvas" aria-hidden="true"></canvas>
 
-    <nav class="chart__nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#writing" data-writing-link hidden>Writing</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="chart__nav">
+      <nav aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#writing" data-writing-link hidden>Writing</a>
+        <a href="#about">About</a>
+        <a href="#play">Play</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="music" data-music data-src="assets/audio/bgm.bin" data-loop="174" hidden>
+        <svg class="music__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M2.5 6h2.6L8.5 3v10L5.1 10H2.5z"/>
+          <path class="music__wave" d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4"/>
+        </svg>
+        <span data-music-label>Play music</span>
+      </button>
+    </div>
 
     <div class="chart__title">
       <h1>Hans Wang</h1>
@@ -146,9 +156,11 @@
 
   <footer class="foot">
     <p>Hans Wang, <span data-year>2026</span>. Chart generated, not surveyed. Not for navigation.</p>
+    <p>Music: <a href="https://opentracks.com/bgm/detail/12420" rel="noopener"><span lang="ja">10℃</span> by <span lang="ja">しゃろう</span></a>, from OpenTracks.</p>
   </footer>
 
   <script src="main.js" defer></script>
+  <script src="music.js" defer></script>
   <script src="extras.js" defer></script>
 </body>
 </html>

@@ -78,11 +78,30 @@ a:hover { text-decoration-color: currentColor; }
 .chart__nav {
   top: calc(var(--frame) + 34px);
   right: calc(var(--frame) + 30px);
-  display: flex; gap: 1.5rem;
+  display: flex; align-items: center; gap: 1.5rem;
   font: 500 .9375rem/1 var(--sans);
 }
+.chart__nav nav { display: flex; gap: 1.5rem; }
 .chart__nav a { color: var(--ink); text-decoration: none; }
 .chart__nav a:hover { text-decoration: underline; text-decoration-color: var(--magenta); }
+
+/* background music toggle: off on every load */
+.music {
+  display: inline-flex; align-items: center; gap: .4rem;
+  margin: -.5rem -.5rem -.5rem 0; padding: .5rem;
+  font: inherit; color: var(--ink-soft);
+  background: none; border: 0; cursor: pointer;
+  text-shadow: inherit;
+}
+.music[hidden] { display: none; }
+.music:hover { color: var(--ink); }
+.music:hover span { text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: .18em; }
+.music__icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.music__icon path:first-child { fill: currentColor; fill-opacity: .15; }
+.music__wave { opacity: .3; transition: opacity .3s ease; }
+.music.is-on { color: var(--magenta); }
+.music.is-on .music__wave { opacity: 1; }
+.music:disabled { cursor: default; opacity: .6; }
 
 .chart__title {
   left: calc(var(--frame) + clamp(20px, 6vw, 88px));
@@ -273,6 +292,8 @@ section p { margin: 0 0 1rem; }
   color: var(--ink-soft);
 }
 .foot p { margin: 0; }
+.foot p + p { margin-top: .25rem; }
+.foot a { color: inherit; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
@@ -280,7 +301,8 @@ section p { margin: 0 0 1rem; }
   body { font-size: 1.125rem; }
   main { margin-left: 0; }
   .chart { height: 78svh; min-height: 480px; }
-  .chart__nav { gap: 1.1rem; font-size: .875rem; top: calc(var(--frame) + 28px); right: calc(var(--frame) + 20px); }
+  .chart__nav { flex-direction: column; align-items: flex-end; gap: .9rem; font-size: .875rem; top: calc(var(--frame) + 28px); right: calc(var(--frame) + 20px); }
+  .chart__nav nav { gap: 1.1rem; }
   .project { grid-template-columns: 1fr; gap: 1.25rem; }
   .project__img { order: -1; margin-top: 0; }
   .about { flex-direction: column; gap: 1.25rem; }
